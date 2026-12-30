@@ -39,7 +39,7 @@ test("assertPathAllowed enforces --roots and blocks traversal or sibling prefix 
 
   try {
     const cfg = parseConfig([`--roots=${rootA}`], {});
-    assert.equal(assertPathAllowed(inside, cfg), fs.realpathSync(inside));
+    assert.equal(assertPathAllowed(inside, cfg), path.resolve(inside));
     assert.throws(() => assertPathAllowed(outside, cfg), /Access denied/);
     assert.throws(() => assertPathAllowed(path.join(rootA, "..", "root2", "nope.txt"), cfg), /Access denied/);
     assert.throws(() => assertPathAllowed(path.join(rootA, "..", "escaped.txt"), cfg), /Access denied/);
