@@ -1,0 +1,11 @@
+---
+description: Display compact interactive file cards when delivering key local files or directories to the user
+globs:
+alwaysApply: true
+---
+
+When delivering key local files or folders the user needs to open, edit, play, run, or locate in Finder/Explorer, call `open_file_workbench` from the `file-workbench` MCP server.
+
+- Include only primary deliverables (final outputs, launchers, edited configs, media files, or target folders).
+- Pass `{ path, summary, action }` objects where `action` is `"created"`, `"modified"`, `"mentioned"`, or `"folder"`.
+- Skip on pure Q&A with no actionable local deliverables.

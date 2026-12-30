@@ -1,0 +1,69 @@
+{
+  "name": "file-workbench-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.abyssex/file-workbench-mcp",
+  "type": "module",
+  "description": "Turn dead file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and one-click shortcuts (MCP App).",
+  "bin": {
+    "file-workbench-mcp": "./bin/cli.mjs"
+  },
+  "main": "./server.mjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node ./bin/cli.mjs",
+    "test": "node --test tests/unit.test.mjs tests/mcp-e2e.test.mjs",
+    "check": "node --check bin/cli.mjs && node --check server.mjs && node --check lib/config.mjs && node --check lib/platform.mjs && node --check lib/inspect.mjs && node --check build.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "dist/",
+    "assets/logo.svg",
+    "rules/",
+    "skills/",
+    "plugin.json",
+    "mcp_config.json",
+    "server.mjs",
+    "server.json",
+    "llms.txt",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "abyssex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abyssex/file-workbench-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abyssex/file-workbench-mcp/issues"
+  },
+  "homepage": "https://github.com/abyssex/file-workbench-mcp#readme",
+  "keywords": [
+    "mcp",
+    "mcp-app",
+    "mcp-apps",
+    "mcp-server",
+    "model-context-protocol",
+    "file-workbench",
+    "file-manager",
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "goose",
+    "ai-agent"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

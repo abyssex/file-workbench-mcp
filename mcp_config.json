@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "workbench": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server.mjs", "--data-dir=${PLUGIN_DATA}"],
+      "tools": {
+        "open_file_workbench": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

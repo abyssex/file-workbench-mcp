@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abyssex/file-workbench-mcp",
+  "title": "File Workbench MCP App",
+  "description": "Turn dead file paths in AI chat into live interactive file cards: inline editing, media playback, cross-platform Explorer/Finder reveal, rename, and desktop shortcuts.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/abyssex/file-workbench-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "file-workbench-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

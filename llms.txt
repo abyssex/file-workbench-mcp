@@ -1,0 +1,58 @@
+# File Workbench MCP (`file-workbench-mcp`)
+
+> Turn dead file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and one-click shortcuts (MCP App, SEP-1865).
+
+- **Repository**: https://github.com/abyssex/file-workbench-mcp
+- **Protocol**: Model Context Protocol (MCP) + MCP Apps (`io.modelcontextprotocol/ui`, `@modelcontextprotocol/ext-apps`)
+- **Runtime**: Node.js >= 18.18 (stdio transport; zero Python/uv required)
+- **Platforms**: Windows (Win32 `SHOpenFolderAndSelectItems` + foreground focus), macOS (`open -R` / `pbcopy`), Linux (`org.freedesktop.FileManager1` D-Bus / `xdg-open` / `wl-copy` / `xclip`)
+- **Languages**: Bilingual UI (English & Simplified Chinese, auto-detected from host locale) + Dark/Light theme adaptation
+- **License**: MIT
+
+## What It Solves
+
+AI coding assistants routinely reply with raw local paths like `C:\project\app.config.json`, `/Users/me/demo.mp3`, or `/home/dev/out/` that users cannot click, edit, play, rename, or highlight in their OS file manager. File Workbench solves this with an inline MCP App card embedded directly in the chat thread — and gracefully falls back to clean Markdown cards plus a `reveal_in_file_manager` tool on CLI/text-only clients.
+
+## Supported Clients
+
+- **Full Interactive MCP App UI**: Claude Desktop, Claude.ai (local bridge), Cursor, VS Code (GitHub Copilot with `chat.mcp.apps.enabled: true`), Antigravity 2.0, Goose
+- **Graceful Markdown Card Fallback + OS Reveal Tool**: Claude Code, OpenAI Codex CLI, Windsurf, Cline
+
+## Quick Install
+
+Zero-install run directly from GitHub (works with `npx` or `bunx`):
+
+```bash
+npx -y github:abyssex/file-workbench-mcp
+```
+
+Print or auto-write config for your client:
+
+```bash
+npx -y github:abyssex/file-workbench-mcp setup claude-desktop --write
+npx -y github:abyssex/file-workbench-mcp setup cursor --write
+npx -y github:abyssex/file-workbench-mcp setup vscode --write
+npx -y github:abyssex/file-workbench-mcp setup all
+```
+
+## Security Guardrails
+
+- `--roots=<dir1,dir2>` — Restrict every tool operation strictly inside allowed directories (symlink/realpath checked)
+- `--read-only` — Disable saving, renaming, desktop shortcut creation, and executable launching
+- `--no-exec` — Block launching executable files and scripts (`.exe`, `.vbs`, `.bat`, `.cmd`, `.ps1`, `.sh`, `.app`, etc.)
+- `--log-off` — Disable local JSON-line diagnostic logging (`workbench.log`)
+- `--lang=<auto|en|zh>` — Force UI language
+
+## MCP Tools
+
+- `open_file_workbench` (model + app, `ui://file-workbench/app.html`) — Render inline interactive cards for delivered files/directories (`files`, optional `title`, `expandFirst`)
+- `reveal_in_file_manager` (model) — Reveal/highlight a file or folder in the native OS file manager (useful on CLI clients)
+- App-only UI callbacks (`visibility: ["app"]`): `app_open_path`, `app_save_file`, `app_rename_file`, `app_reveal_in_explorer`, `app_open_external`, `app_copy_to_clipboard`, `app_create_desktop_shortcut`
+
+## Companion Skills & Rules
+
+- Agent Skill: `skills/file-workbench/SKILL.md`
+- Antigravity / AGENTS.md rule: `rules/AGENTS.md`
+- Cursor rule: `rules/cursor-file-workbench.mdc`
+- Claude Code snippet: `rules/claude-code-snippet.md`
+- VS Code Copilot instructions: `rules/copilot-instructions.md`
