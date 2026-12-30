@@ -164,9 +164,27 @@ test("CLI flags and setup generators produce valid output for all clients", () =
   assert.match(help, /zh-tw\|ja\|ko\|es\|fr\|de\|pt\|ru\|it\|ar/);
 
   const ver = execFileSync(process.execPath, [CLI, "--version"], { encoding: "utf8" });
-  assert.match(ver.trim(), /^file-workbench-mcp v1\.1\.0$/);
+  assert.match(ver.trim(), /^file-workbench-mcp v1\.2\.0$/);
 
-  for (const client of ["claude-desktop", "cursor", "vscode", "antigravity", "goose", "windsurf", "claude-code", "codex"]) {
+  for (const client of [
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "goose",
+    "librechat",
+    "codex",
+    "claude-code",
+    "opencode",
+    "grok",
+    "zed",
+    "trae",
+    "kiro",
+    "cherry-studio",
+    "roo",
+    "gemini-cli",
+    "windsurf",
+  ]) {
     const out = execFileSync(process.execPath, [CLI, "setup", client], { encoding: "utf8" });
     assert.match(out, /file-workbench/);
   }

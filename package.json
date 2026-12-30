@@ -1,6 +1,6 @@
 {
   "name": "file-workbench-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mcpName": "io.github.abyssex/file-workbench-mcp",
   "type": "module",
   "description": "Turn dead file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and one-click shortcuts (MCP App).",

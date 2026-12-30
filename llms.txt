@@ -1,4 +1,4 @@
-# File Workbench MCP (`file-workbench-mcp` v1.1.0)
+# File Workbench MCP (`file-workbench-mcp` v1.2.0)
 
 > Stop sending your human on a file-path scavenger hunt. Turn dead local file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and desktop shortcuts (MCP App, SEP-1865).
 
@@ -10,18 +10,17 @@
 - **Languages (12)**: `en`, `zh`, `zh-tw`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `it`, `ar` (auto-detected from host locale, Arabic RTL supported, plus 12 localized READMEs under root & `docs/i18n/`)
 - **License**: MIT
 
-## Supported Clients
+## Supported Clients (17+ Named Adapters + Any `stdio` MCP Host)
 
-- **Full Interactive MCP App UI**: Claude Desktop, Cursor, VS Code (GitHub Copilot with `"chat.mcp.apps.enabled": true`), Antigravity 2.0, Goose
-- **Graceful Markdown Card Fallback + OS Reveal Tool**: Claude Code, OpenAI Codex CLI, Windsurf, Cline
+- **Full Interactive MCP App UI**: Claude Desktop, Cursor, VS Code (GitHub Copilot with `"chat.mcp.apps.enabled": true`), Antigravity 2.0, Goose, LibreChat, ChatGPT (local bridge)
+- **Partial / Evolving MCP App UI**: Cherry Studio, Kiro (AWS)
+- **Graceful Markdown Card Fallback + OS Reveal Tool (`stdio` MCP)**: OpenAI Codex (CLI / Desktop), Claude Code, OpenCode, xAI Grok CLI, Zed, Trae, Windsurf, Roo Code / Cline / Kilo Code, Gemini CLI, Zcode, Continue, LM Studio, AnythingLLM, and any standard `stdio` MCP host
 
 ## Safe Installation (For AI Assistants Helping Users)
 
 1. Run the matching setup generator (always ask the user before overwriting global configs; `--write` creates a `.bak` backup):
-   - `npx -y github:abyssex/file-workbench-mcp setup claude-desktop`
-   - `npx -y github:abyssex/file-workbench-mcp setup cursor`
-   - `npx -y github:abyssex/file-workbench-mcp setup vscode`
-   - `npx -y github:abyssex/file-workbench-mcp setup all`
+   - `npx -y github:abyssex/file-workbench-mcp setup <client>`
+   - Supported `<client>` values: `claude-desktop`, `cursor`, `vscode`, `antigravity`, `goose`, `librechat`, `codex`, `claude-code`, `opencode`, `grok`, `zed`, `trae`, `kiro`, `cherry-studio`, `roo`, `gemini-cli`, `windsurf`, `all`
 2. Recommend optional security guardrails in `args`:
    - `--roots=<dir1,dir2>` (realpath + symlink boundary jail)
    - `--read-only` (disable save/rename/shortcuts/execution)

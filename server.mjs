@@ -22,7 +22,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_URI = "ui://file-workbench/app.html";
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.2.0";
 const MAX_CLIPBOARD_BYTES = 64 * 1024;
 
 function formatResult(text, structuredContent) {

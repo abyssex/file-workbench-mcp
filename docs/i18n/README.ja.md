@@ -5,18 +5,18 @@
   <p>その場で編集・再生・プレビュー・名前変更・Explorer / Finder ハイライト表示ができるインタラクティブカード。</p>
 
   <p>
-    <a href="../../README.md">English</a> ·
-    <a href="../../README.zh-CN.md">简体中文</a> ·
-    <a href="README.zh-TW.md">繁體中文</a> ·
-    <a href="README.ja.md"><strong>日本語</strong></a> ·
-    <a href="README.ko.md">한국어</a> ·
-    <a href="README.es.md">Español</a> ·
-    <a href="README.fr.md">Français</a> ·
-    <a href="README.de.md">Deutsch</a> ·
-    <a href="README.pt-BR.md">Português</a> ·
-    <a href="README.ru.md">Русский</a> ·
-    <a href="README.it.md">Italiano</a> ·
-    <a href="README.ar.md">العربية</a>
+    <a href="../../README.md">🇺🇸 English</a> ·
+    <a href="../../README.zh-CN.md">🇨🇳 简体中文</a> ·
+    <a href="README.zh-TW.md">🇹🇼 繁體中文</a> ·
+    <a href="README.ja.md"><strong>🇯🇵 日本語</strong></a> ·
+    <a href="README.ko.md">🇰🇷 한국어</a> ·
+    <a href="README.es.md">🇪🇸 Español</a> ·
+    <a href="README.fr.md">🇫🇷 Français</a> ·
+    <a href="README.de.md">🇩🇪 Deutsch</a> ·
+    <a href="README.pt-BR.md">🇧🇷 Português</a> ·
+    <a href="README.ru.md">🇷🇺 Русский</a> ·
+    <a href="README.it.md">🇮🇹 Italiano</a> ·
+    <a href="README.ar.md">🇸🇦 العربية</a>
   </p>
 
   <img src="../../assets/demo-walkthrough.gif" alt="Live interactive walkthrough" width="100%" />

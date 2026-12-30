@@ -1,7 +1,7 @@
 {
   "name": "file-workbench",
   "displayName": "File Workbench / 文件工作台",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Turn dead file paths in AI chat into live interactive file cards: inline editing & save, Markdown preview, audio/video/image playback, cross-platform Explorer/Finder reveal, reliable clipboard copy, rename, and desktop shortcuts.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

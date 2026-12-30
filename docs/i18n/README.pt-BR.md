@@ -5,18 +5,18 @@
   <p>Transforme caminhos locais em cartões interativos: edite, toque mídia, visualize, renomeie e revele no Explorer / Finder sem sair da conversa.</p>
 
   <p>
-    <a href="../../README.md">English</a> ·
-    <a href="../../README.zh-CN.md">简体中文</a> ·
-    <a href="README.zh-TW.md">繁體中文</a> ·
-    <a href="README.ja.md">日本語</a> ·
-    <a href="README.ko.md">한국어</a> ·
-    <a href="README.es.md">Español</a> ·
-    <a href="README.fr.md">Français</a> ·
-    <a href="README.de.md">Deutsch</a> ·
-    <a href="README.pt-BR.md"><strong>Português</strong></a> ·
-    <a href="README.ru.md">Русский</a> ·
-    <a href="README.it.md">Italiano</a> ·
-    <a href="README.ar.md">العربية</a>
+    <a href="../../README.md">🇺🇸 English</a> ·
+    <a href="../../README.zh-CN.md">🇨🇳 简体中文</a> ·
+    <a href="README.zh-TW.md">🇹🇼 繁體中文</a> ·
+    <a href="README.ja.md">🇯🇵 日本語</a> ·
+    <a href="README.ko.md">🇰🇷 한국어</a> ·
+    <a href="README.es.md">🇪🇸 Español</a> ·
+    <a href="README.fr.md">🇫🇷 Français</a> ·
+    <a href="README.de.md">🇩🇪 Deutsch</a> ·
+    <a href="README.pt-BR.md"><strong>🇧🇷 Português</strong></a> ·
+    <a href="README.ru.md">🇷🇺 Русский</a> ·
+    <a href="README.it.md">🇮🇹 Italiano</a> ·
+    <a href="README.ar.md">🇸🇦 العربية</a>
   </p>
 
   <img src="../../assets/demo-walkthrough.gif" alt="Live interactive walkthrough" width="100%" />

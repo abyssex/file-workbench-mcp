@@ -7,7 +7,7 @@ import { startServer } from "../server.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const PKG_GITHUB = "github:abyssex/file-workbench-mcp";
 const PKG_NPM = "file-workbench-mcp";
 
@@ -17,9 +17,18 @@ const SUPPORTED_CLIENTS = [
   "vscode",
   "antigravity",
   "goose",
-  "windsurf",
-  "claude-code",
+  "librechat",
   "codex",
+  "claude-code",
+  "opencode",
+  "grok",
+  "zed",
+  "trae",
+  "kiro",
+  "cherry-studio",
+  "roo",
+  "gemini-cli",
+  "windsurf",
   "all",
 ];
 
@@ -39,7 +48,7 @@ SERVER FLAGS:
   --data-dir=<dir>       Custom directory for logs & cached Windows helper DLL
   --log-off              Disable writing workbench.log
 
-SETUP CLIENTS:
+SETUP CLIENTS (${SUPPORTED_CLIENTS.length - 1} named + all):
   ${SUPPORTED_CLIENTS.join(", ")}
 
 SETUP OPTIONS:
@@ -53,8 +62,10 @@ SETUP OPTIONS:
 EXAMPLES:
   npx -y ${PKG_GITHUB}
   npx -y ${PKG_GITHUB} setup claude-desktop --write
-  npx -y ${PKG_GITHUB} setup cursor --read-only
-  npx -y ${PKG_GITHUB} setup vscode --roots=/path/to/workspace
+  npx -y ${PKG_GITHUB} setup opencode
+  npx -y ${PKG_GITHUB} setup grok
+  npx -y ${PKG_GITHUB} setup codex
+  npx -y ${PKG_GITHUB} setup all
 `);
 }
 
@@ -120,6 +131,40 @@ function runSetup(rest) {
   const cmdLine = `${entry.command} ${entry.args.join(" ")}`;
   const mcpServersJson = JSON.stringify({ mcpServers: { "file-workbench": entry } }, null, 2);
   const vscodeJson = JSON.stringify({ servers: { "file-workbench": { type: "stdio", ...entry } } }, null, 2);
+  const opencodeJson = JSON.stringify(
+    {
+      $schema: "https://opencode.ai/config.json",
+      mcp: {
+        servers: {
+          "file-workbench": {
+            type: "local",
+            command: [entry.command, ...entry.args],
+          },
+        },
+      },
+    },
+    null,
+    2,
+  );
+  const zedJson = JSON.stringify(
+    {
+      context_servers: {
+        "file-workbench": {
+          command: {
+            path: entry.command,
+            args: entry.args,
+          },
+        },
+      },
+    },
+    null,
+    2,
+  );
+  const cherryJson = JSON.stringify(
+    { mcpServers: { "file-workbench": { transport: "stdio", ...entry } } },
+    null,
+    2,
+  );
 
   const show = (id) => client === "all" || client === id;
 
@@ -154,23 +199,59 @@ function runSetup(rest) {
   }
 
   if (show("antigravity")) {
-    console.log(`\n=== Antigravity Plugin ===\nPlace this repo folder under ~/.gemini/config/plugins/file-workbench (includes plugin.json, mcp_config.json, rules/AGENTS.md).\nOr merge mcpServers snippet:\n${mcpServersJson}`);
+    console.log(`\n=== Antigravity 2.0 Plugin ===\nPlace this repo folder under ~/.gemini/config/plugins/file-workbench (includes plugin.json, mcp_config.json, rules/AGENTS.md).\nOr merge mcpServers snippet:\n${mcpServersJson}`);
   }
 
   if (show("goose")) {
     console.log(`\n=== Goose (~/.config/goose/config.yaml) ===\nextensions:\n  file-workbench:\n    name: file-workbench\n    type: stdio\n    enabled: true\n    cmd: ${entry.command}\n    args:\n${entry.args.map((a) => `      - ${JSON.stringify(a)}`).join("\n")}`);
   }
 
-  if (show("windsurf")) {
-    console.log(`\n=== Windsurf (~/.codeium/windsurf/mcp_config.json) ===\n${mcpServersJson}\nNote: renders clean Markdown card fallback + reveal_in_file_manager tool.`);
+  if (show("librechat")) {
+    console.log(`\n=== LibreChat (librechat.yaml) ===\nmcpServers:\n  file-workbench:\n    type: stdio\n    command: ${entry.command}\n    args:\n${entry.args.map((a) => `      - ${JSON.stringify(a)}`).join("\n")}`);
+  }
+
+  if (show("codex")) {
+    console.log(`\n=== OpenAI Codex (~/.codex/config.toml) ===\n# CLI shortcut:\ncodex mcp add file-workbench -- ${cmdLine}\n\n# Or add to ~/.codex/config.toml:\n[mcp_servers.file-workbench]\ncommand = ${JSON.stringify(entry.command)}\nargs = ${JSON.stringify(entry.args)}`);
   }
 
   if (show("claude-code")) {
     console.log(`\n=== Claude Code (CLI) ===\nclaude mcp add file-workbench -- ${cmdLine}\nTip: add rules/claude-code-snippet.md to CLAUDE.md.`);
   }
 
-  if (show("codex")) {
-    console.log(`\n=== OpenAI Codex CLI (~/.codex/config.toml) ===\n[mcp_servers.file-workbench]\ncommand = ${JSON.stringify(entry.command)}\nargs = ${JSON.stringify(entry.args)}`);
+  if (show("opencode")) {
+    console.log(`\n=== OpenCode (~/.config/opencode/opencode.json or ./opencode.json) ===\n# CLI shortcut:\nopencode mcp add file-workbench --local -- ${cmdLine}\n\n# Or opencode.json:\n${opencodeJson}`);
+  }
+
+  if (show("grok")) {
+    console.log(`\n=== xAI Grok CLI (~/.grok/config.toml) ===\n# CLI shortcut:\ngrok mcp add file-workbench -- ${cmdLine}\n\n# Or add to ~/.grok/config.toml:\n[mcp_servers.file-workbench]\ncommand = ${JSON.stringify(entry.command)}\nargs = ${JSON.stringify(entry.args)}`);
+  }
+
+  if (show("zed")) {
+    console.log(`\n=== Zed (~/.config/zed/settings.json) ===\n${zedJson}`);
+  }
+
+  if (show("trae")) {
+    console.log(`\n=== Trae (.trae/mcp.json) ===\n${mcpServersJson}`);
+  }
+
+  if (show("kiro")) {
+    console.log(`\n=== Kiro (~/.kiro/settings/mcp.json or .kiro/settings/mcp.json) ===\n${mcpServersJson}`);
+  }
+
+  if (show("cherry-studio")) {
+    console.log(`\n=== Cherry Studio (Settings -> MCP Servers -> Import JSON) ===\n${cherryJson}`);
+  }
+
+  if (show("roo")) {
+    console.log(`\n=== Roo Code / Cline / Kilo Code (.roo/mcp.json or mcp_settings.json) ===\n${mcpServersJson}`);
+  }
+
+  if (show("gemini-cli")) {
+    console.log(`\n=== Gemini CLI (~/.gemini/settings.json) ===\n${mcpServersJson}`);
+  }
+
+  if (show("windsurf")) {
+    console.log(`\n=== Windsurf (~/.codeium/windsurf/mcp_config.json) ===\n${mcpServersJson}\nNote: also works verbatim for Zcode, Continue, LM Studio, and any standard stdio MCP host.`);
   }
 
   if (opts.write && !["claude-desktop", "cursor", "vscode"].includes(client)) {
