@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: ${{ matrix.os }} / Node ${{ matrix.node }}
@@ -13,8 +16,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        node: [20, 22]
+        include:
+          - os: ubuntu-latest
+            node: 20
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 20
+          - os: windows-latest
+            node: 22
+          - os: macos-latest
+            node: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +37,8 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
+      - name: Security dependency audit (prod)
+        run: npm audit --omit=dev --audit-level=high
       - name: Verify CLI metadata and setup output
         run: |
           node bin/cli.mjs --version

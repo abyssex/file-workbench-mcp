@@ -11,7 +11,7 @@ import {
 } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod/v4";
 import { parseConfig, assertPathAllowed, createLogger } from "./lib/config.mjs";
-import { inspectEntry, validateRenameName } from "./lib/inspect.mjs";
+import { inspectEntry, validateRenameName, MAX_READ_TEXT_BYTES } from "./lib/inspect.mjs";
 import {
   getPlatformInfo,
   revealTarget,
@@ -22,7 +22,8 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_URI = "ui://file-workbench/app.html";
-const SERVER_VERSION = "1.0.0";
+const SERVER_VERSION = "1.1.0";
+const MAX_CLIPBOARD_BYTES = 64 * 1024;
 
 function formatResult(text, structuredContent) {
   return {
@@ -119,7 +120,8 @@ export async function startServer(argv = process.argv.slice(2)) {
         files: z
           .array(FileItemSchema)
           .min(1)
-          .describe("Key local files or directories to deliver (prefer concise objects with path, summary, action)"),
+          .max(50)
+          .describe("Key local files or directories to deliver (max 50 items per card; prefer concise objects with path, summary, action)"),
         title: z.string().optional().describe("Optional short card title"),
         expandFirst: z.boolean().optional().describe("Auto-open the first item in focus mode (default false)"),
       }),
@@ -220,6 +222,9 @@ export async function startServer(argv = process.argv.slice(2)) {
     async ({ path: rawPath, content, expectedMtimeMs, force }) => {
       if (config.readOnly) {
         throw new Error("Saving is disabled in --read-only mode.");
+      }
+      if (Buffer.byteLength(content, "utf8") > MAX_READ_TEXT_BYTES) {
+        throw new Error(`Content exceeds the ${MAX_READ_TEXT_BYTES / (1024 * 1024)} MiB save limit.`);
       }
       const resolved = assertPathAllowed(rawPath, config);
       const st = await fsp.stat(resolved);
@@ -325,6 +330,9 @@ export async function startServer(argv = process.argv.slice(2)) {
       _meta: { ui: { visibility: ["app"] } },
     },
     async ({ text }) => {
+      if (Buffer.byteLength(text, "utf8") > MAX_CLIPBOARD_BYTES) {
+        throw new Error(`Clipboard payload exceeds ${MAX_CLIPBOARD_BYTES / 1024} KiB limit.`);
+      }
       const res = await copyToClipboard(text);
       return formatResult("copied", res);
     },

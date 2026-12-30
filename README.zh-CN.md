@@ -1,18 +1,29 @@
 <div align="center">
   <img src="assets/logo.svg" alt="File Workbench MCP Logo" width="84" height="84" />
   <h1>File Workbench MCP（文件工作台）</h1>
-  <p><strong>把 AI 对话里的「死路径」，变成可直接编辑、播放、定位的交互式文件卡片。</strong></p>
-  <p>原地编辑保存 · Markdown 预览 · 音视频/图片内联播放 · Win/macOS/Linux 精准高亮定位 · 一键放桌面 · MCP Apps (SEP-1865)</p>
+  <p><strong>别再让人类替 AI 干「满盘找文件」的考古工作了。</strong></p>
+  <p>把 AI 对话里冷冰冰的「死路径」，变成能原地编辑、试听、预览、重命名、一键高亮定位的交互式文件卡片。</p>
 
   <p>
     <a href="README.md">English</a> ·
-    <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+    <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
+    <a href="docs/i18n/README.zh-TW.md">繁體中文</a> ·
+    <a href="docs/i18n/README.ja.md">日本語</a> ·
+    <a href="docs/i18n/README.ko.md">한국어</a> ·
+    <a href="docs/i18n/README.es.md">Español</a> ·
+    <a href="docs/i18n/README.fr.md">Français</a> ·
+    <a href="docs/i18n/README.de.md">Deutsch</a> ·
+    <a href="docs/i18n/README.pt-BR.md">Português</a> ·
+    <a href="docs/i18n/README.ru.md">Русский</a> ·
+    <a href="docs/i18n/README.it.md">Italiano</a> ·
+    <a href="docs/i18n/README.ar.md">العربية</a>
   </p>
 
   <p>
     <a href="https://github.com/abyssex/file-workbench-mcp/actions/workflows/ci.yml"><img src="https://github.com/abyssex/file-workbench-mcp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/MCP_Apps-SEP--1865-7c3aed?style=flat-square" alt="MCP Apps SEP-1865" />
+    <img src="https://img.shields.io/badge/Languages-12-10b981?style=flat-square" alt="12 Languages" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D18.18-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 18.18" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-475569?style=flat-square" alt="Cross-platform" />
   </p>
@@ -41,20 +52,50 @@
 
 ---
 
-## 为什么需要它？
+## 🤖 懒得手动配置？直接让你的 AI 帮你装
 
-用 Claude、Cursor、VS Code Copilot 或 Antigravity 时，模型经常只回一串冷冰冰的本地路径：不能点、不能改、不能听、不能高亮定位，沙箱里连「复制路径」都会偶尔失效。
+把下面这段话原封不动丢给 **Claude Code、Cursor、Antigravity、VS Code Copilot、Codex 或 Windsurf**，然后去倒杯水：
 
-**File Workbench MCP** 基于官方 **MCP Apps** 扩展协议（SEP-1865），在对话流里直接渲染紧凑、自适应深浅主题的交互式文件卡片；在不支持 UI 的命令行客户端（如 Claude Code、Codex）上，则平滑降级为清晰的 Markdown 清单并提供原生定位工具。
+```text
+请帮我安装并配置 File Workbench MCP（https://github.com/abyssex/file-workbench-mcp）。
+先读取 https://raw.githubusercontent.com/abyssex/file-workbench-mcp/main/llms.txt 了解参数与客户端适配方式，
+然后运行对应的 `npx -y github:abyssex/file-workbench-mcp setup <client>` 命令（修改全局配置前先征得我确认，
+并提醒我按需加上 `--roots=<我的工作区>` 和 `--no-exec` 安全护栏）。
+同时告诉我配套的 Skill/规则文件该放在哪，避免平时聊天刷屏。
+```
 
-| 以前（纯文本路径） | 现在（File Workbench 交互卡片） |
+> 装任何会碰本地文件的 MCP 前都该先看安保条款——欢迎直接查阅 [`SECURITY.md`](SECURITY.md)。
+
+---
+
+## 「AI 路径朝圣之旅」到此为止
+
+你肯定经历过这种令人窒息的瞬间：
+
+> **AI：**「搞定啦！发布说明已润色，宣传图已渲染，旁白音频也生成好了，拿走不谢！」
+> `C:\Users\你\...\drafts\final\真·最终版_v3\voiceover.mp3`
+>
+> **你：**（盯着一串灰扑扑的死文字，选中复制还没反应 → 打开资源管理器 → 连点九层文件夹仿佛在考古 → 启动播放器听了一秒 → 发现文案错了一个字 → 再切回编辑器 → 长叹一口气。）
+
+AI 明明是**生成文件**的天才，却总是用最复古的方式**交货**。
+
+**File Workbench MCP** 专治 AI 协作的最后一公里。只要模型交出真正值得打开的成品，对话流里就会出现一张干净、自适应深浅主题的**交互式文件卡片**：原地**编辑**（`Ctrl/Cmd+S` 保存）、原地**播放**音视频、**预览**图片、安全**重命名**、双通道**复制路径**（隔离 iframe 里也稳如老狗）、一键**放桌面**，或者直接**高亮定位**并把文件管理器窗口提到最前台。
+
+---
+
+## 认真讲讲工程实力
+
+底层严格遵循官方 **MCP Apps** 扩展标准（`@modelcontextprotocol/ext-apps`，SEP-1865 / `io.modelcontextprotocol/ui`），零远程依赖、零遥测上报、单文件本地预构建包（`dist/app.html`）开箱即用。
+
+| 以前（死文本路径） | 现在（File Workbench v1.1.0） |
 | :--- | :--- |
-| 路径是一串死字，手动去文件夹里翻 | 一键**定位文件夹 / Finder**，精准高亮目标文件并置顶窗口 |
-| 只能只读查看，改个配置要切编辑器 | **聚焦编辑模式**：原地修改、`Ctrl/Cmd+S` 保存、Markdown 渲染预览、磁盘冲突检测 |
-| 生成音频/视频/图片还要切外部播放器 | 对话内**直接播放/预览** `.mp3` / `.wav` / `.mp4` / `.webm` / `.png` / `.svg` |
-| 隔离 iframe 里复制路径经常没反应 | **双通道剪贴板**：浏览器失败自动回退系统原生剪贴板 |
-| 脚本或输出目录想放桌面要手动建快捷方式 | 一键**放桌面**（Windows `.lnk` / macOS 与 Linux 符号链接） |
-| 只支持单一系统或单一语言 | **Windows / macOS / Linux 全平台** + **EN / 中文自动切换** |
+| 一串点不动的字，靠人肉翻文件夹 | 一键**定位文件夹 / Finder**，精准高亮并置顶窗口 |
+| 只能只读查看，改字还得切软件 | **聚焦编辑器**：`Ctrl/Cmd+S` 保存、Tab 缩进、Markdown 预览与外部冲突检测 |
+| 听歌看视频必须切外部播放器 | 对话内**直接播放/预览** `.mp3` / `.wav` / `.mp4` / `.webm` / `.png` / `.svg` |
+| 沙箱 iframe 里复制路径经常抽风 | **双通道系统剪贴板**：浏览器失败自动走原生剪贴板 |
+| 脚本/输出目录放桌面要手动建快捷方式 | 一键**放桌面**（Windows `.lnk` / macOS 与 Linux 符号链接） |
+| 只支持单个系统或一种语言 | **12 种界面语言**（含阿拉伯语 RTL）+ **Win / macOS / Linux 全平台** |
+| 担心 AI 乱改文件、乱跑脚本 | **人工点击边界**（写/运行工具对 AI 隐藏）+ `--roots` / `--read-only` / `--no-exec` |
 
 ### 更多界面预览
 
@@ -62,17 +103,17 @@
   <tr>
     <td width="50%">
       <img src="assets/demo-light.png" alt="浅色模式中文卡片" />
-      <p align="center"><sub><strong>浅色中文模式</strong> — 自动匹配宿主浅色主题与中文界面</sub></p>
+      <p align="center"><sub><strong>浅色中文模式</strong> — 自动匹配宿主主题与语言</sub></p>
     </td>
     <td width="50%">
       <img src="assets/demo-dark.png" alt="深色模式英文卡片" />
-      <p align="center"><sub><strong>深色模式</strong> — 智能按文件类型切换主按钮（编辑 / 播放 / 预览 / 运行 / 浏览）</sub></p>
+      <p align="center"><sub><strong>深色模式</strong> — 按文件类型智能切换主按钮</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
       <img src="assets/demo-editor.png" alt="聚焦编辑模式" />
-      <p align="center"><sub><strong>聚焦编辑器</strong> — 独占高度不截断，支持 Ctrl/Cmd+S 保存与 Markdown 预览</sub></p>
+      <p align="center"><sub><strong>聚焦编辑器</strong> — 独占高度不截断，Ctrl/Cmd+S 保存</sub></p>
     </td>
     <td width="50%">
       <img src="assets/demo-media.png" alt="内联媒体预览" />
@@ -83,109 +124,36 @@
 
 ---
 
-## 支持的软件矩阵
+## 网络安全与威胁模型
+
+把本地文件交给 MCP，绝不能像把家门钥匙递给干脆面（完整审计见 [`SECURITY.md`](SECURITY.md)）：
+
+- **零联网本地运行**：仅走本地 `stdio` 管道，不监听端口、不发外部请求、无遥测、无云端上传、不加载任何 CDN。
+- **人工确认隔离边界（`visibility: ["app"]`）**：写入（`app_save_file`）、重命名（`app_rename_file`）、外部打开/运行（`app_open_external`）、建桌面快捷方式、写剪贴板全部**从 AI 的工具列表里隐藏**——即使文档里藏着提示词注入攻击，AI 也无法私自改你文件或跑脚本，只有**你在卡片上亲手点按钮**才会执行。
+- **严苛沙箱 CSP**：iframe 默认 `default-src 'none'`；内联媒体强校验 `data:image/`、`data:audio/`、`data:video/` 前缀。
+- **服务端硬护栏**：
+  - `--roots=<dir1,dir2>`：真实路径 + 软链接越界拦截（防 `../` 与同前缀兄弟目录绕过）。
+  - `--read-only`：全局禁止保存、重命名、放桌面与可执行文件启动。
+  - `--no-exec`：拦截 40+ 高危可执行与脚本扩展名（`.exe`, `.vbs`, `.ps1`, `.hta`, `.js`, `.url`, `.reg`, `.sh`, `.app` 等）。
+  - `--log-off`：关闭本地 JSON 行诊断日志。
+  - 自动拦截空字节 `\0`、换行符、Windows 保留设备名（`CON`/`PRN`/`AUX`/`NUL`/`COM1-9`/`LPT1-9`），并限制单卡 ≤ 50 项、保存 ≤ 2 MiB、剪贴板 ≤ 64 KiB。
+
+---
+
+## 支持的软件矩阵与手动安装
 
 | AI 软件 / 客户端 | 显示模式 | 说明 |
 | :--- | :---: | :--- |
-| **Claude Desktop** | 完整交互卡片 | 原生渲染 MCP Apps `ui://` 内联卡片 |
-| **Cursor** | 完整交互卡片 | 支持上方一键安装徽章 + `.cursor/rules/` 规则模板 |
-| **VS Code (GitHub Copilot)** | 完整交互卡片 | 在设置中开启 `"chat.mcp.apps.enabled": true` |
-| **Antigravity 2.0** | 完整交互卡片 | 原生插件目录（含 `plugin.json` / `mcp_config.json` / `rules/AGENTS.md`） |
-| **Goose** | 完整交互卡片 | 标准 `stdio` 扩展配置 |
-| **Claude Code (CLI)** | Markdown 降级 + 定位工具 | 输出整洁 Markdown 清单，支持 `reveal_in_file_manager` |
-| **OpenAI Codex CLI** | Markdown 降级 + 定位工具 | 输出整洁 Markdown 清单，支持 `reveal_in_file_manager` |
-| **Windsurf / Cline** | Markdown 降级 + 定位工具 | 兼容标准 MCP 协议，平滑降级 |
+| **Claude Desktop** / **Cursor** / **VS Code Copilot** / **Antigravity 2.0** / **Goose** | 完整交互卡片 | 原生渲染 MCP Apps `ui://` 内联卡片（VS Code 需开启 `"chat.mcp.apps.enabled": true`） |
+| **Claude Code** / **OpenAI Codex CLI** / **Windsurf** / **Cline** | Markdown 降级 + 定位工具 | 输出整洁 Markdown 清单并提供 `reveal_in_file_manager` |
 
----
-
-## 快速安装（全方式）
-
-> **关于 `uv` / `uvx` 的说明**：`uvx` 是 **Python 生态**的零安装启动器；本项目基于官方 Node.js `@modelcontextprotocol/ext-apps` SDK 构建，对应的零安装启动器是 **`npx`**（Node.js 自带）和 **`bunx`**。仓库内已预构建好 `dist/app.html`，无需安装 Python、也无需手动编译。
-
-### 方式一：命令行一键配置（推荐）
+> **为什么是 `npx` / `bunx` 而不是 `uv` / `uvx`？** `uvx` 是 Python 生态的零安装启动器；本项目基于官方 Node.js `@modelcontextprotocol/ext-apps` SDK，对应的零安装启动器是 **`npx`** 和 **`bunx`**，且仓库已预构建 `dist/app.html`，免编译免装 Python。
 
 ```bash
-# Claude Desktop（自动备份原配置为 .bak）
 npx -y github:abyssex/file-workbench-mcp setup claude-desktop --write
-
-# Cursor（自动写入 ~/.cursor/mcp.json 并备份 .bak）
 npx -y github:abyssex/file-workbench-mcp setup cursor --write
-
-# VS Code（自动写入当前工作区 .vscode/mcp.json）
 npx -y github:abyssex/file-workbench-mcp setup vscode --write
-
-# 一次打印全部客户端配置片段（Goose / Windsurf / Claude Code / Codex / Antigravity）
 npx -y github:abyssex/file-workbench-mcp setup all
 ```
 
-### 方式二：使用 `bunx`
-
-```bash
-bunx github:abyssex/file-workbench-mcp
-```
-
-### 方式三：手动粘贴 JSON 配置
-
-```json
-{
-  "mcpServers": {
-    "file-workbench": {
-      "command": "npx",
-      "args": ["-y", "github:abyssex/file-workbench-mcp"]
-    }
-  }
-}
-```
-
-### 方式四：Claude Code / Codex CLI
-
-```bash
-claude mcp add file-workbench -- npx -y github:abyssex/file-workbench-mcp
-```
-
-```toml
-# ~/.codex/config.toml
-[mcp_servers.file-workbench]
-command = "npx"
-args = ["-y", "github:abyssex/file-workbench-mcp"]
-```
-
-### 方式五：Antigravity 原生插件
-
-从 [Releases](https://github.com/abyssex/file-workbench-mcp/releases/latest) 下载压缩包解压至 `~/.gemini/config/plugins/file-workbench/`，进入目录执行 `npm install --omit=dev`，重启/重载插件即可生效。
-
-### 配套 Skill 与触发规则
-
-- **MCP** 提供「交互界面与操作能力」；**Skill / 规则** 告诉 AI「什么时候主动弹卡片、什么时候克制不刷屏」：
-  - Agent Skill：[`skills/file-workbench/SKILL.md`](skills/file-workbench/SKILL.md)
-  - Antigravity / AGENTS.md：[`rules/AGENTS.md`](rules/AGENTS.md)
-  - Cursor：[`rules/cursor-file-workbench.mdc`](rules/cursor-file-workbench.mdc)
-  - Claude Code：[`rules/claude-code-snippet.md`](rules/claude-code-snippet.md)
-  - VS Code Copilot：[`rules/copilot-instructions.md`](rules/copilot-instructions.md)
-
----
-
-## 跨平台原生引擎
-
-| 能力 | Windows | macOS | Linux |
-| :--- | :--- | :--- | :--- |
-| **精准定位高亮** | Win32 `SHOpenFolderAndSelectItems` + 窗口置顶激活（`explorer.exe` 兜底） | `open -R`（Finder 高亮） | D-Bus `org.freedesktop.FileManager1`（`xdg-open` 兜底） |
-| **外部打开** | `Start-Process` + 无关联程序（错误 1155）自动回退记事本/打开方式 | `open` / `-t` | `xdg-open` |
-| **系统剪贴板** | 浏览器 API → PowerShell `Set-Clipboard` | 浏览器 API → `pbcopy` | 浏览器 API → `wl-copy` / `xclip` / `xsel` |
-| **桌面快捷方式** | `.lnk` 快捷方式（`WScript.Shell`） | `~/Desktop` 符号链接 | `$XDG_DESKTOP_DIR` / `~/Desktop` 符号链接 |
-
----
-
-## 安全护栏
-
-如需限制 AI 可访问的目录或禁止写入/执行，可在启动参数中添加：
-
-| 参数 | 环境变量 | 作用 |
-| :--- | :--- | :--- |
-| `--roots=<dir1,dir2>` | `FILE_WORKBENCH_ROOTS` | 严格白名单限制（防 `../` 与软链接越界） |
-| `--read-only` | `FILE_WORKBENCH_READ_ONLY=1` | 只读模式（禁止保存、重命名、放桌面、运行） |
-| `--no-exec` | `FILE_WORKBENCH_NO_EXEC=1` | 禁止启动可执行文件与脚本 |
-| `--lang=<auto\|en\|zh>` | `FILE_WORKBENCH_LANG` | 强制界面语言 |
-| `--log-off` | `FILE_WORKBENCH_LOG_OFF=1` | 关闭诊断日志 `workbench.log` |
-
-AI 检索清单见 [`llms.txt`](llms.txt)。欢迎提 Issue / PR，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。开源协议：[MIT](LICENSE)。
+- 机器可读清单：[`llms.txt`](llms.txt) · 注册表清单：[`server.json`](server.json) · 安全策略：[`SECURITY.md`](SECURITY.md) · 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md) · 协议：[MIT](LICENSE)

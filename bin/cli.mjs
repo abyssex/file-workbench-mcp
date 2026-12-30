@@ -7,7 +7,7 @@ import { startServer } from "../server.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const PKG_GITHUB = "github:abyssex/file-workbench-mcp";
 const PKG_NPM = "file-workbench-mcp";
 
@@ -35,7 +35,7 @@ SERVER FLAGS:
   --roots=<dir1,dir2>    Restrict file access to allowed root directories
   --read-only            Disable saving, renaming, shortcuts, and execution
   --no-exec              Block launching executable files/scripts
-  --lang=<auto|en|zh>    Force UI language (default: auto from host locale)
+  --lang=<code|auto>     Force UI language: auto|en|zh|zh-tw|ja|ko|es|fr|de|pt|ru|it|ar
   --data-dir=<dir>       Custom directory for logs & cached Windows helper DLL
   --log-off              Disable writing workbench.log
 

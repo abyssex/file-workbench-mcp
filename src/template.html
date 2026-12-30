@@ -131,14 +131,34 @@
       background: color-mix(in srgb, var(--warn) 10%, var(--bg-1));
     }
 
-    .lang-btn {
+    .lang-select {
       height: 22px;
-      padding: 0 7px;
+      padding: 0 5px;
       font-size: 11px;
+      font-family: var(--font);
       border-radius: 6px;
       color: var(--fg-2);
       background: var(--bg-1);
       border: 1px solid var(--bd-1);
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select:hover, .lang-select:focus {
+      border-color: var(--fg-2);
+      color: var(--fg-1);
+    }
+
+    html[dir="rtl"] .drawer-title {
+      direction: ltr;
+      text-align: right;
+    }
+    html[dir="rtl"] .file-path {
+      direction: ltr;
+      text-align: right;
+    }
+    html[dir="rtl"] textarea.editor {
+      direction: ltr;
+      text-align: left;
     }
 
     .status-banner {
@@ -423,7 +443,20 @@
       <div class="header-right">
         <span id="policyPill" class="pill warn hidden"></span>
         <span id="cardCount" class="pill hidden"></span>
-        <button id="langToggle" class="lang-btn" type="button">中文</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh">简体中文</option>
+          <option value="zh-tw">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="it">Italiano</option>
+          <option value="ar">العربية</option>
+        </select>
       </div>
     </div>
     <div id="statusBanner" class="status-banner hidden">

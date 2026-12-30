@@ -1,18 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { normalizeInputPath, assertPathAllowed, parseConfig } from "../lib/config.mjs";
-import { validateRenameName, inspectEntry } from "../lib/inspect.mjs";
+import { normalizeInputPath, assertPathAllowed, parseConfig, normalizeLang } from "../lib/config.mjs";
+import { validateRenameName, inspectEntry, isExecutableExt } from "../lib/inspect.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.resolve(__dirname, "..", "bin", "cli.mjs");
 
-test("normalizeInputPath handles quotes, file:// URIs, line suffixes, and tilde", () => {
+test("normalizeInputPath handles quotes, file:// URIs, line suffixes, tilde, and blocks control chars", () => {
   const sample = path.join(os.tmpdir(), "demo file.md");
   assert.equal(normalizeInputPath(`"${sample}"`), path.resolve(sample));
   assert.equal(normalizeInputPath(`'${sample}#L10-L20'`), path.resolve(sample));
@@ -24,6 +23,9 @@ test("normalizeInputPath handles quotes, file:// URIs, line suffixes, and tilde"
   } else {
     assert.equal(normalizeInputPath("file:///tmp/a%20b.txt#L3"), path.resolve("/tmp/a b.txt"));
   }
+  assert.throws(() => normalizeInputPath("/tmp/bad\0path.txt"), /null bytes/i);
+  assert.throws(() => normalizeInputPath("/tmp/bad\npath.txt"), /line breaks/i);
+  assert.throws(() => normalizeInputPath(""), /empty/i);
 });
 
 test("assertPathAllowed enforces --roots and blocks traversal or sibling prefix tricks", async () => {
@@ -48,11 +50,58 @@ test("assertPathAllowed enforces --roots and blocks traversal or sibling prefix 
   }
 });
 
-test("validateRenameName rejects invalid names", () => {
+test("validateRenameName rejects invalid chars, trailing dots/spaces, and Windows reserved device names", () => {
   assert.equal(validateRenameName(" report.md "), "report.md");
-  for (const bad of ["", "   ", ".", "..", "a/b.txt", "a\\b.txt", "a:b", "a*b", "a?b", 'a"b', "a<b", "a>b", "a|b"]) {
-    assert.throws(() => validateRenameName(bad));
+  for (const bad of [
+    "",
+    "   ",
+    ".",
+    "..",
+    "a/b.txt",
+    "a\\b.txt",
+    "a:b",
+    "a*b",
+    "a?b",
+    'a"b',
+    "a<b",
+    "a>b",
+    "a|b",
+    "bad\0.txt",
+    "bad\n.txt",
+    "trail.",
+    "CON",
+    "nul",
+    "AUX.txt",
+    "COM1",
+    "LPT9.md",
+  ]) {
+    assert.throws(() => validateRenameName(bad), `Should reject ${JSON.stringify(bad)}`);
   }
+});
+
+test("isExecutableExt covers expanded dangerous script/installer formats", () => {
+  for (const ext of [".exe", ".vbs", ".ps1", ".hta", ".js", ".url", ".reg", ".sh", ".command", ".app", ".dmg", ".appimage"]) {
+    assert.equal(isExecutableExt(ext), true, `Expected ${ext} to be flagged executable`);
+  }
+  assert.equal(isExecutableExt(".md"), false);
+  assert.equal(isExecutableExt(".png"), false);
+});
+
+test("normalizeLang supports all 12 languages cleanly", () => {
+  assert.equal(normalizeLang("en-US"), "en");
+  assert.equal(normalizeLang("zh-CN"), "zh");
+  assert.equal(normalizeLang("zh-TW"), "zh-tw");
+  assert.equal(normalizeLang("zh-Hant"), "zh-tw");
+  assert.equal(normalizeLang("ja-JP"), "ja");
+  assert.equal(normalizeLang("ko-KR"), "ko");
+  assert.equal(normalizeLang("es-ES"), "es");
+  assert.equal(normalizeLang("fr-FR"), "fr");
+  assert.equal(normalizeLang("de-DE"), "de");
+  assert.equal(normalizeLang("pt-BR"), "pt");
+  assert.equal(normalizeLang("ru-RU"), "ru");
+  assert.equal(normalizeLang("it-IT"), "it");
+  assert.equal(normalizeLang("ar-SA"), "ar");
+  assert.equal(normalizeLang("unknown"), "auto");
 });
 
 test("inspectEntry identifies text, media, binary, directory, and missing entries", async () => {
@@ -112,9 +161,10 @@ test("CLI flags and setup generators produce valid output for all clients", () =
   assert.match(help, /--roots=/);
   assert.match(help, /--read-only/);
   assert.match(help, /--no-exec/);
+  assert.match(help, /zh-tw\|ja\|ko\|es\|fr\|de\|pt\|ru\|it\|ar/);
 
   const ver = execFileSync(process.execPath, [CLI, "--version"], { encoding: "utf8" });
-  assert.match(ver.trim(), /^file-workbench-mcp v1\.0\.0$/);
+  assert.match(ver.trim(), /^file-workbench-mcp v1\.1\.0$/);
 
   for (const client of ["claude-desktop", "cursor", "vscode", "antigravity", "goose", "windsurf", "claude-code", "codex"]) {
     const out = execFileSync(process.execPath, [CLI, "setup", client], { encoding: "utf8" });

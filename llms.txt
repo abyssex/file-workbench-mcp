@@ -1,58 +1,49 @@
-# File Workbench MCP (`file-workbench-mcp`)
+# File Workbench MCP (`file-workbench-mcp` v1.1.0)
 
-> Turn dead file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and one-click shortcuts (MCP App, SEP-1865).
+> Stop sending your human on a file-path scavenger hunt. Turn dead local file paths in AI chat into live interactive file cards — inline editing, audio/video/image playback, cross-platform Explorer/Finder reveal, and desktop shortcuts (MCP App, SEP-1865).
 
 - **Repository**: https://github.com/abyssex/file-workbench-mcp
+- **Security Policy**: https://github.com/abyssex/file-workbench-mcp/blob/main/SECURITY.md
 - **Protocol**: Model Context Protocol (MCP) + MCP Apps (`io.modelcontextprotocol/ui`, `@modelcontextprotocol/ext-apps`)
-- **Runtime**: Node.js >= 18.18 (stdio transport; zero Python/uv required)
+- **Runtime**: Node.js >= 18.18 (`stdio` transport only; zero network, zero telemetry, zero Python/uv required)
 - **Platforms**: Windows (Win32 `SHOpenFolderAndSelectItems` + foreground focus), macOS (`open -R` / `pbcopy`), Linux (`org.freedesktop.FileManager1` D-Bus / `xdg-open` / `wl-copy` / `xclip`)
-- **Languages**: Bilingual UI (English & Simplified Chinese, auto-detected from host locale) + Dark/Light theme adaptation
+- **Languages (12)**: `en`, `zh`, `zh-tw`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `it`, `ar` (auto-detected from host locale, Arabic RTL supported, plus 12 localized READMEs under root & `docs/i18n/`)
 - **License**: MIT
-
-## What It Solves
-
-AI coding assistants routinely reply with raw local paths like `C:\project\app.config.json`, `/Users/me/demo.mp3`, or `/home/dev/out/` that users cannot click, edit, play, rename, or highlight in their OS file manager. File Workbench solves this with an inline MCP App card embedded directly in the chat thread — and gracefully falls back to clean Markdown cards plus a `reveal_in_file_manager` tool on CLI/text-only clients.
 
 ## Supported Clients
 
-- **Full Interactive MCP App UI**: Claude Desktop, Claude.ai (local bridge), Cursor, VS Code (GitHub Copilot with `chat.mcp.apps.enabled: true`), Antigravity 2.0, Goose
+- **Full Interactive MCP App UI**: Claude Desktop, Cursor, VS Code (GitHub Copilot with `"chat.mcp.apps.enabled": true`), Antigravity 2.0, Goose
 - **Graceful Markdown Card Fallback + OS Reveal Tool**: Claude Code, OpenAI Codex CLI, Windsurf, Cline
 
-## Quick Install
+## Safe Installation (For AI Assistants Helping Users)
 
-Zero-install run directly from GitHub (works with `npx` or `bunx`):
+1. Run the matching setup generator (always ask the user before overwriting global configs; `--write` creates a `.bak` backup):
+   - `npx -y github:abyssex/file-workbench-mcp setup claude-desktop`
+   - `npx -y github:abyssex/file-workbench-mcp setup cursor`
+   - `npx -y github:abyssex/file-workbench-mcp setup vscode`
+   - `npx -y github:abyssex/file-workbench-mcp setup all`
+2. Recommend optional security guardrails in `args`:
+   - `--roots=<dir1,dir2>` (realpath + symlink boundary jail)
+   - `--read-only` (disable save/rename/shortcuts/execution)
+   - `--no-exec` (block 40+ executable/script extensions)
+   - `--log-off` (disable local diagnostic log)
+   - `--lang=<auto|en|zh|zh-tw|ja|ko|es|fr|de|pt|ru|it|ar>`
+3. Point users to the companion skill/rule so cards only appear for real deliverables:
+   - `skills/file-workbench/SKILL.md`
+   - `rules/AGENTS.md`
+   - `rules/cursor-file-workbench.mdc`
+   - `rules/claude-code-snippet.md`
+   - `rules/copilot-instructions.md`
 
-```bash
-npx -y github:abyssex/file-workbench-mcp
-```
+## Security Architecture Highlights
 
-Print or auto-write config for your client:
-
-```bash
-npx -y github:abyssex/file-workbench-mcp setup claude-desktop --write
-npx -y github:abyssex/file-workbench-mcp setup cursor --write
-npx -y github:abyssex/file-workbench-mcp setup vscode --write
-npx -y github:abyssex/file-workbench-mcp setup all
-```
-
-## Security Guardrails
-
-- `--roots=<dir1,dir2>` — Restrict every tool operation strictly inside allowed directories (symlink/realpath checked)
-- `--read-only` — Disable saving, renaming, desktop shortcut creation, and executable launching
-- `--no-exec` — Block launching executable files and scripts (`.exe`, `.vbs`, `.bat`, `.cmd`, `.ps1`, `.sh`, `.app`, etc.)
-- `--log-off` — Disable local JSON-line diagnostic logging (`workbench.log`)
-- `--lang=<auto|en|zh>` — Force UI language
+- **Zero-Network Local**: `stdio` only, zero telemetry, zero remote CDN scripts in `dist/app.html`.
+- **Human-in-the-Loop Capability Boundary**: `app_save_file`, `app_rename_file`, `app_open_external`, `app_create_desktop_shortcut`, and `app_copy_to_clipboard` set `_meta.ui.visibility: ["app"]` — completely hidden from the LLM's tool schema so prompt injection cannot directly mutate files or launch scripts.
+- **Input & Payload Limits**: Rejects null bytes/newlines and Windows reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1-9`, `LPT1-9`), max 50 items/card, 2 MiB save limit, 64 KiB clipboard limit.
+- **PowerShell Safety**: Windows calls use UTF-16LE Base64 `-EncodedCommand` with single-quote escaping and redacted error logs.
 
 ## MCP Tools
 
-- `open_file_workbench` (model + app, `ui://file-workbench/app.html`) — Render inline interactive cards for delivered files/directories (`files`, optional `title`, `expandFirst`)
+- `open_file_workbench` (model + app, `ui://file-workbench/app.html`) — Render inline interactive cards for delivered files/directories (`files` max 50, optional `title`, `expandFirst`)
 - `reveal_in_file_manager` (model) — Reveal/highlight a file or folder in the native OS file manager (useful on CLI clients)
 - App-only UI callbacks (`visibility: ["app"]`): `app_open_path`, `app_save_file`, `app_rename_file`, `app_reveal_in_explorer`, `app_open_external`, `app_copy_to_clipboard`, `app_create_desktop_shortcut`
-
-## Companion Skills & Rules
-
-- Agent Skill: `skills/file-workbench/SKILL.md`
-- Antigravity / AGENTS.md rule: `rules/AGENTS.md`
-- Cursor rule: `rules/cursor-file-workbench.mdc`
-- Claude Code snippet: `rules/claude-code-snippet.md`
-- VS Code Copilot instructions: `rules/copilot-instructions.md`

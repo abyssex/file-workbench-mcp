@@ -185,6 +185,13 @@ test("stdio MCP E2E: --read-only blocks save and rename", async () => {
     });
     assert.equal(renameRes.isError, true);
     assert.match(renameRes.content[0].text, /read-only/i);
+
+    const clipRes = await client.send("tools/call", {
+      name: "app_copy_to_clipboard",
+      arguments: { text: "x".repeat(70 * 1024) },
+    });
+    assert.equal(clipRes.isError, true);
+    assert.match(clipRes.content[0].text, /64 KiB/i);
   } finally {
     await client.close();
     await fsp.rm(root, { recursive: true, force: true });
