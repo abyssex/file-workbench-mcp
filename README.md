@@ -30,7 +30,13 @@
   </p>
 
   <br />
-  <img src="assets/demo-dark.png" alt="File Workbench dark mode inline card" width="100%" />
+  <img src="assets/demo-walkthrough.gif" alt="File Workbench live interactive walkthrough" width="100%" />
+  <p>
+    <sub>
+      🎬 <a href="https://github.com/abyssex/file-workbench-mcp/releases/download/v1.0.0/file-workbench-mcp-promo-1080p.mp4"><strong>Watch the full 1080p HD demo video (with audio)</strong></a> ·
+      🖼️ <a href="assets/social-preview.png">Social preview banner</a>
+    </sub>
+  </p>
 </div>
 
 ---
@@ -55,18 +61,22 @@ Every AI coding assistant replies with plain text paths like `/workspace/app/REL
 <table>
   <tr>
     <td width="50%">
+      <img src="assets/demo-dark.png" alt="Dark mode compact card" />
+      <p align="center"><sub><strong>Compact Card (Dark)</strong> — smart primary action per file type</sub></p>
+    </td>
+    <td width="50%">
       <img src="assets/demo-editor.png" alt="Inline Focus Editor" />
       <p align="center"><sub><strong>Focus Editor</strong> — edit & save (Ctrl/Cmd+S), Markdown preview, conflict guard</sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%">
       <img src="assets/demo-media.png" alt="Inline Media Preview" />
       <p align="center"><sub><strong>Inline Media Preview</strong> — images, audio, and video without leaving chat</sub></p>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2">
+    <td width="50%">
       <img src="assets/demo-light.png" alt="Light theme and Chinese UI" />
-      <p align="center"><sub><strong>Adaptive Theme & Bilingual UI</strong> — automatically matches light/dark host themes & locale (toggle EN/中文 anytime)</sub></p>
+      <p align="center"><sub><strong>Adaptive Theme & Bilingual UI</strong> — matches light/dark host themes & EN/中文</sub></p>
     </td>
   </tr>
 </table>

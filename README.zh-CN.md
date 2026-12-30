@@ -30,7 +30,13 @@
   </p>
 
   <br />
-  <img src="assets/demo-light.png" alt="文件工作台浅色中文卡片演示" width="100%" />
+  <img src="assets/demo-walkthrough.gif" alt="文件工作台实机交互演示" width="100%" />
+  <p>
+    <sub>
+      🎬 <a href="https://github.com/abyssex/file-workbench-mcp/releases/download/v1.0.0/file-workbench-mcp-promo-1080p.mp4"><strong>观看 1080p 高清带配乐实机演示视频</strong></a> ·
+      🖼️ <a href="assets/social-preview.png">GitHub 封面横幅</a>
+    </sub>
+  </p>
 </div>
 
 ---
@@ -55,16 +61,20 @@
 <table>
   <tr>
     <td width="50%">
+      <img src="assets/demo-light.png" alt="浅色模式中文卡片" />
+      <p align="center"><sub><strong>浅色中文模式</strong> — 自动匹配宿主浅色主题与中文界面</sub></p>
+    </td>
+    <td width="50%">
       <img src="assets/demo-dark.png" alt="深色模式英文卡片" />
       <p align="center"><sub><strong>深色模式</strong> — 智能按文件类型切换主按钮（编辑 / 播放 / 预览 / 运行 / 浏览）</sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%">
       <img src="assets/demo-editor.png" alt="聚焦编辑模式" />
       <p align="center"><sub><strong>聚焦编辑器</strong> — 独占高度不截断，支持 Ctrl/Cmd+S 保存与 Markdown 预览</sub></p>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2">
+    <td width="50%">
       <img src="assets/demo-media.png" alt="内联媒体预览" />
       <p align="center"><sub><strong>原地媒体预览</strong> — 图片、音频、视频无需跳出对话</sub></p>
     </td>
